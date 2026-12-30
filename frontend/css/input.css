@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Tema warna FlipPlay.
+   Setiap --color-xxx otomatis jadi class Tailwind:
+   bg-flip-dark, text-flip-yellow, border-flip-teal, dst. */
+@theme {
+  --color-flip-dark: #030164;
+  --color-flip-indigo: #363199;
+  --color-flip-teal: #2d7495;
+  --color-flip-yellow: #e8e085;
+}

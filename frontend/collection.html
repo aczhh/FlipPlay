@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Saya - FlipPlay</title>
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-flip-dark text-white min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-10 bg-white/10 px-6 py-4 rounded-b-3xl backdrop-blur-sm">
+    <nav class="flex flex-wrap items-center justify-between gap-3 max-w-6xl mx-auto">
+      <a href="index.html" class="text-2xl font-bold text-flip-yellow">FlipPlay</a>
+
+      <ul class="flex flex-wrap items-center gap-1 bg-white/10 rounded-full p-1 text-sm">
+        <li>
+          <a href="index.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Beranda
+          </a>
+        </li>
+        <li>
+          <a href="vibe-grid.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Vibe Grid
+          </a>
+        </li>
+        <li id="collection-menu" class="hidden">
+          <a href="collection.html" class="block px-4 py-2 rounded-full bg-flip-yellow text-flip-dark font-bold">
+            Koleksi Saya
+          </a>
+        </li>
+        <li id="creator-studio-menu" class="hidden">
+          <a href="creator-studio.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Creator Studio
+          </a>
+        </li>
+      </ul>
+
+      <div id="auth-guest-actions" class="flex items-center gap-2 text-sm">
+        <a href="login.html" class="px-4 py-2 rounded-full border border-white/30 hover:bg-white/10">Masuk</a>
+      </div>
+
+      <div id="auth-user-actions" class="hidden flex items-center gap-2 text-sm">
+        <span id="user-badge" class="px-3 py-1.5 rounded-full bg-white/10 text-flip-yellow text-xs font-semibold"></span>
+        <button id="logout-button" type="button"
+                class="px-4 py-2 rounded-full border border-red-400/50 text-red-200 hover:bg-red-500/20">
+          Logout
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-10">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl md:text-5xl font-bold mb-2">Koleksi Saya</h1>
+      <p class="text-flip-yellow">Daftar anime, manga, manhwa, dan light novel yang kamu simpan</p>
+    </div>
+
+    <div id="collection-feedback" class="hidden max-w-xl mx-auto mb-6 rounded-2xl px-4 py-3 text-sm border text-center"></div>
+
+    <p id="collection-loading" class="hidden text-center text-lg animate-pulse py-10">Memuat koleksi...</p>
+
+    <div id="collection-error-box" class="hidden text-center py-10">
+      <p id="collection-error-message" class="text-red-300 mb-4"></p>
+      <button id="collection-retry-btn" type="button"
+              class="bg-flip-yellow text-flip-dark font-bold px-6 py-2 rounded-full hover:bg-white">
+        Coba Lagi
+      </button>
+    </div>
+
+    <div id="collection-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6"></div>
+  </main>
+
+  <footer class="bg-black/40 text-center py-6 border-t border-white/10">
+    <p class="font-bold text-flip-yellow">FlipPlay</p>
+  </footer>
+
+  <script src="./js/config.js" defer></script>
+  <script src="./js/api.js" defer></script>
+  <script src="./js/collection.js" defer></script>
+</body>
+
+</html>

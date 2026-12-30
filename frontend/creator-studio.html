@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-flip-dark text-white min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-10 bg-white/10 px-6 py-4 rounded-b-3xl backdrop-blur-sm">
+    <nav class="flex flex-wrap items-center justify-between gap-3 max-w-6xl mx-auto">
+      <a href="index.html" class="text-2xl font-bold text-flip-yellow">FlipPlay</a>
+
+      <ul class="flex flex-wrap items-center gap-1 bg-white/10 rounded-full p-1 text-sm">
+        <li>
+          <a href="index.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Beranda
+          </a>
+        </li>
+        <li>
+          <a href="vibe-grid.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Vibe Grid
+          </a>
+        </li>
+        <li id="collection-menu" class="hidden">
+          <a href="collection.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Koleksi Saya
+          </a>
+        </li>
+        <li id="creator-studio-menu" class="hidden">
+          <a href="creator-studio.html" class="block px-4 py-2 rounded-full bg-flip-yellow text-flip-dark font-bold">
+            Creator Studio
+          </a>
+        </li>
+      </ul>
+
+      <div id="auth-guest-actions" class="flex items-center gap-2 text-sm">
+        <a href="login.html" class="px-4 py-2 rounded-full border border-white/30 hover:bg-white/10">Masuk</a>
+      </div>
+
+      <div id="auth-user-actions" class="hidden flex items-center gap-2 text-sm">
+        <span id="user-badge" class="px-3 py-1.5 rounded-full bg-white/10 text-flip-yellow text-xs font-semibold"></span>
+        <button id="logout-button" type="button"
+                class="px-4 py-2 rounded-full border border-red-400/50 text-red-200 hover:bg-red-500/20">
+          Logout
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-10 space-y-10">
+
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-2">Creator Studio</h1>
+      <p class="text-flip-yellow">Kelola dan unggah konten FlipPlay milikmu</p>
+    </div>
+
+    <!-- Banner feedback global -->
+    <div id="studio-feedback" class="hidden max-w-3xl mx-auto rounded-2xl px-4 py-3 text-sm border"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Form Tambah / Edit Konten -->
+      <section class="lg:col-span-5 bg-flip-indigo rounded-3xl p-6 md:p-8 border border-white/15 shadow-xl">
+        <div class="flex items-center justify-between mb-6">
+          <h2 id="form-title" class="text-2xl font-bold text-flip-yellow">Tambah Konten Baru</h2>
+          <button id="cancel-edit-btn" type="button"
+                  class="hidden text-xs px-3 py-1.5 rounded-full border border-white/30 hover:bg-white/10">
+            Batal Edit
+          </button>
+        </div>
+
+        <form id="media-form" class="space-y-4" novalidate>
+          <div>
+            <label for="title" class="block text-sm font-semibold mb-1.5">Judul Konten</label>
+            <input id="title" name="title" type="text" placeholder="Contoh: Frieren: Beyond Journey's End"
+                   class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+            <p id="error-title" class="hidden text-xs text-red-300 mt-1.5"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="type" class="block text-sm font-semibold mb-1.5">Tipe Media</label>
+              <select id="type" name="type"
+                      class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-flip-yellow">
+                <option value="anime">Anime</option>
+                <option value="manga">Manga</option>
+                <option value="manhwa">Manhwa</option>
+                <option value="light_novel">Light Novel</option>
+              </select>
+              <p id="error-type" class="hidden text-xs text-red-300 mt-1.5"></p>
+            </div>
+
+            <div>
+              <label for="year" class="block text-sm font-semibold mb-1.5">Tahun Rilis</label>
+              <input id="year" name="year" type="number" placeholder="2024"
+                     class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+              <p id="error-year" class="hidden text-xs text-red-300 mt-1.5"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="genre" class="block text-sm font-semibold mb-1.5">Genre</label>
+            <input id="genre" name="genre" type="text" placeholder="Action, Adventure, Fantasy"
+                   class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+            <p id="error-genre" class="hidden text-xs text-red-300 mt-1.5"></p>
+          </div>
+
+          <div>
+            <label for="thumbnail" class="block text-sm font-semibold mb-1.5">Cover / Thumbnail (JPG, PNG, WEBP, maks 2MB)</label>
+            <input id="thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp"
+                   class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-2.5 text-sm text-gray-300 file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-flip-yellow file:text-flip-dark hover:file:bg-white">
+            <p id="error-thumbnail" class="hidden text-xs text-red-300 mt-1.5"></p>
+
+            <div id="thumbnail-preview-box" class="hidden mt-3">
+              <p class="text-xs text-white/70 mb-1.5">Preview Cover:</p>
+              <img id="thumbnail-preview" src="" alt="Preview Cover"
+                   class="w-28 aspect-[2/3] object-cover rounded-xl border border-white/20">
+            </div>
+          </div>
+
+          <button id="submit-btn" type="submit"
+                  class="w-full bg-flip-yellow text-flip-dark font-bold py-3 rounded-full hover:bg-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+            Simpan Konten
+          </button>
+        </form>
+      </section>
+
+      <!-- Daftar Konten Creator -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-bold">Konten Saya</h2>
+          <span id="creator-count" class="text-sm text-gray-300"></span>
+        </div>
+
+        <p id="studio-loading" class="hidden text-center text-lg animate-pulse py-10">Memuat konten...</p>
+
+        <div id="studio-error-box" class="hidden bg-red-500/15 border border-red-400/40 rounded-3xl p-6 text-center">
+          <p id="studio-error-message" class="text-red-200 mb-4"></p>
+          <button id="studio-retry-btn" type="button"
+                  class="bg-flip-yellow text-flip-dark font-bold px-6 py-2 rounded-full hover:bg-white">
+            Coba Lagi
+          </button>
+        </div>
+
+        <div id="creator-media-list" class="space-y-4"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bg-black/40 text-center py-6 border-t border-white/10">
+    <p class="font-bold text-flip-yellow">FlipPlay</p>
+  </footer>
+
+  <script src="./js/config.js" defer></script>
+  <script src="./js/api.js" defer></script>
+  <script src="./js/creator-studio.js" defer></script>
+</body>
+
+</html>

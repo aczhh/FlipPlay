@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Vibe Grid - FlipPlay</title>
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-flip-dark text-white min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-10 bg-white/10 px-6 py-4 rounded-b-3xl backdrop-blur-sm">
+    <nav class="flex flex-wrap items-center justify-between gap-3 max-w-6xl mx-auto">
+      <a href="index.html" class="text-2xl font-bold text-flip-yellow">FlipPlay</a>
+
+      <ul class="flex flex-wrap items-center gap-1 bg-white/10 rounded-full p-1 text-sm">
+        <li>
+          <a href="index.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Beranda
+          </a>
+        </li>
+        <li>
+          <a href="vibe-grid.html" class="block px-4 py-2 rounded-full bg-flip-yellow text-flip-dark font-bold">
+            Vibe Grid
+          </a>
+        </li>
+        <li id="collection-menu" class="hidden">
+          <a href="collection.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Koleksi Saya
+          </a>
+        </li>
+        <li id="creator-studio-menu" class="hidden">
+          <a href="creator-studio.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Creator Studio
+          </a>
+        </li>
+      </ul>
+
+      <div id="auth-guest-actions" class="flex items-center gap-2 text-sm">
+        <a href="login.html" class="px-4 py-2 rounded-full border border-white/30 hover:bg-white/10">
+          Masuk
+        </a>
+        <a href="register.html" class="px-4 py-2 rounded-full bg-flip-yellow text-flip-dark font-bold hover:bg-white">
+          Daftar
+        </a>
+      </div>
+
+      <div id="auth-user-actions" class="hidden flex items-center gap-2 text-sm">
+        <span id="user-badge" class="px-3 py-1.5 rounded-full bg-white/10 text-flip-yellow text-xs font-semibold"></span>
+        <button id="logout-button" type="button"
+                class="px-4 py-2 rounded-full border border-red-400/50 text-red-200 hover:bg-red-500/20">
+          Logout
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-10">
+
+    <!-- Judul halaman -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl md:text-5xl font-bold mb-2">The Vibe Grid</h1>
+      <p class="text-flip-yellow">Cari judul atau pilih vibe yang cocok dengan suasana hatimu</p>
+    </div>
+
+    <!-- Tab jenis media (diisi oleh JavaScript) -->
+    <div id="type-tabs" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+
+    <!-- FITUR 1: Unified Search -->
+    <input id="search-input" type="text" placeholder="Cari judul..."
+           class="bg-white text-gray-800 p-3 w-full max-w-xl mx-auto block rounded-full mb-6 px-6">
+
+    <!-- FITUR 2: Aura-Based Discovery (tombol dibuat oleh JavaScript dari daftar AURAS) -->
+    <div id="aura-buttons" class="flex flex-wrap justify-center gap-3 mb-8"></div>
+
+    <!-- Toast/alert feedback aksi koleksi -->
+    <div id="action-feedback" class="hidden max-w-xl mx-auto mb-6 rounded-2xl px-4 py-3 text-sm border text-center"></div>
+
+    <!-- State: loading, error, dan jumlah hasil -->
+    <p id="loading-message" class="hidden text-center text-lg animate-pulse py-10">Memuat data...</p>
+
+    <div id="error-box" class="hidden text-center py-10">
+      <p id="error-message" class="text-red-300 mb-4"></p>
+      <button id="retry-button" type="button"
+              class="bg-flip-yellow text-flip-dark font-bold px-6 py-2 rounded-full hover:bg-white">
+        Coba Lagi
+      </button>
+    </div>
+
+    <p id="result-count" class="text-sm text-gray-300 mb-4"></p>
+
+    <!-- Grid card (diisi oleh JavaScript) -->
+    <div id="media-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6"></div>
+
+  </main>
+
+  <footer class="bg-black/40 text-center py-6 border-t border-white/10">
+    <p class="font-bold text-flip-yellow">FlipPlay</p>
+  </footer>
+
+  <script src="./js/config.js" defer></script>
+  <script src="./js/api.js" defer></script>
+  <script src="./js/vibe-grid.js" defer></script>
+</body>
+
+</html>

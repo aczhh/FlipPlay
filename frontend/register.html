@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun - FlipPlay</title>
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-flip-dark text-white min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-10 bg-white/10 px-6 py-4 rounded-b-3xl backdrop-blur-sm">
+    <nav class="flex flex-wrap items-center justify-between gap-3 max-w-6xl mx-auto">
+      <a href="index.html" class="text-2xl font-bold text-flip-yellow">FlipPlay</a>
+
+      <div class="flex items-center gap-2 text-sm">
+        <a href="vibe-grid.html" class="px-4 py-2 rounded-full border border-white/30 hover:bg-white/10">
+          Vibe Grid
+        </a>
+        <a href="login.html" class="px-4 py-2 rounded-full bg-flip-yellow text-flip-dark font-bold hover:bg-white">
+          Masuk
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-md bg-flip-indigo rounded-3xl p-8 border border-white/15 shadow-xl">
+      <div class="text-center mb-6">
+        <h1 class="text-3xl font-bold mb-2">Buat Akun FlipPlay</h1>
+        <p class="text-sm text-white/80">Daftar gratis untuk menyimpan koleksi favoritmu</p>
+      </div>
+
+      <div id="form-error" class="hidden mb-5 rounded-2xl bg-red-500/20 border border-red-400/50 text-red-200 px-4 py-3 text-sm"></div>
+
+      <form id="register-form" class="space-y-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-semibold mb-1.5">Nama Lengkap</label>
+          <input id="name" name="name" type="text" required placeholder="Nama kamu"
+                 class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+          <p id="error-name" class="hidden text-xs text-red-300 mt-1.5"></p>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-semibold mb-1.5">Email</label>
+          <input id="email" name="email" type="email" required placeholder="nama@email.com"
+                 class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+          <p id="error-email" class="hidden text-xs text-red-300 mt-1.5"></p>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-semibold mb-1.5">Password</label>
+          <input id="password" name="password" type="password" required placeholder="Minimal 8 karakter"
+                 class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+          <p id="error-password" class="hidden text-xs text-red-300 mt-1.5"></p>
+        </div>
+
+        <div>
+          <label for="password_confirmation" class="block text-sm font-semibold mb-1.5">Konfirmasi Password</label>
+          <input id="password_confirmation" name="password_confirmation" type="password" required placeholder="Ulangi password"
+                 class="w-full bg-flip-dark/80 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-flip-yellow">
+          <p id="error-password_confirmation" class="hidden text-xs text-red-300 mt-1.5"></p>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-flip-yellow text-flip-dark font-bold py-3 rounded-full hover:bg-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed mt-2">
+          Daftar Sekarang
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-white/80 mt-6">
+        Sudah punya akun?
+        <a href="login.html" class="text-flip-yellow font-bold hover:underline">Masuk di sini</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="bg-black/40 text-center py-6 border-t border-white/10">
+    <p class="font-bold text-flip-yellow">FlipPlay</p>
+  </footer>
+
+  <script src="./js/config.js" defer></script>
+  <script src="./js/api.js" defer></script>
+  <script src="./js/register.js" defer></script>
+</body>
+
+</html>
