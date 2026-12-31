@@ -90,6 +90,7 @@ const createThumbnailHTML = (item) => {
 
 const createCard = (item) => {
   const isSaved = savedCollectionIds.has(Number(item.id));
+  const detailUrl = `media-detail.html?id=${encodeURIComponent(item.id)}`;
   const btnText = isSaved ? 'Tersimpan ✓' : '+ Koleksi';
   const btnClass = isSaved
     ? 'bg-emerald-500/25 border-emerald-400/50 text-emerald-200 hover:bg-red-500/25 hover:border-red-400/50 hover:text-red-200'
@@ -97,15 +98,17 @@ const createCard = (item) => {
 
   return `
     <article class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col transition-transform duration-300 hover:scale-[1.03]">
-      <div class="relative">
+      <a href="${detailUrl}" class="relative block">
         ${createThumbnailHTML(item)}
         <span class="absolute top-2 right-2 bg-flip-dark/85 text-flip-yellow text-xs font-bold px-2.5 py-1 rounded-full">
           ${escapeHTML(formatTypeLabel(item.type))}
         </span>
-      </div>
+      </a>
       <div class="p-3 flex-1 flex flex-col justify-between gap-3">
         <div>
-          <h3 class="font-bold text-sm line-clamp-2">${escapeHTML(item.title)}</h3>
+          <h3 class="font-bold text-sm line-clamp-2">
+            <a href="${detailUrl}" class="hover:text-flip-yellow transition-colors">${escapeHTML(item.title)}</a>
+          </h3>
           <p class="text-xs text-gray-300 mt-1">
             ${escapeHTML(item.genre || 'Umum')} · ${escapeHTML(item.year || '-')}
           </p>

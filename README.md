@@ -2,7 +2,24 @@
 
 ## Deskripsi Proyek
 
-**FlipPlay** adalah aplikasi web platform katalog anime, manga, manhwa, dan light novel yang dibangun dengan arsitektur terpisah antara backend REST API dan frontend modern. Proyek ini mengimplementasikan autentikasi berbasis JSON Web Token (JWT), kontrol akses berbasis peran (**Role-Based Access Control / RBAC**), manajemen koleksi pribadi pengguna, serta **Creator Studio** yang memungkinkan kreator mengelola konten beserta unggahan gambar thumbnail/cover.
+**FlipPlay** adalah aplikasi web platform katalog anime, manga, manhwa, dan light novel yang dibangun dengan arsitektur terpisah antara backend REST API dan frontend modern. Proyek ini mengimplementasikan autentikasi berbasis JSON Web Token (JWT), kontrol akses berbasis peran (**Role-Based Access Control / RBAC**), manajemen koleksi pribadi pengguna, **Creator Studio** yang memungkinkan kreator mengelola konten beserta unggahan gambar thumbnail/cover, serta **Riwayat Kunjungan Media**.
+
+### Fitur Baru (Development Challenge — Riwayat Kunjungan Media)
+- **Pencatatan Kunjungan Otomatis**: Ketika pengguna yang terautentikasi membuka halaman detail media (`media-detail.html`), sistem otomatis mencatat kunjungan ke backend (`POST /api/history`) menggunakan timestamp server (`visited_at`) tanpa perlu aksi manual.
+- **Melihat Riwayat Kunjungan**: Pengguna dapat melihat daftar media yang pernah dikunjungi beserta waktu kunjungan terakhirnya pada halaman `history.html` (`GET /api/history`). Setiap media hanya muncul satu kali berdasarkan waktu kunjungan terakhir dan diurutkan di backend dari terbaru ke terlama; kunjungan ulang otomatis memperbarui timestamp dan memindahkan media ke urutan teratas.
+- **Menghapus Riwayat Kunjungan**: Pengguna dapat menghapus media tertentu dari daftar riwayat (`DELETE /api/history/{media}`) maupun menghapus seluruh riwayat miliknya (`DELETE /api/history`), dengan pembatasan akses sehingga pengguna hanya dapat melihat dan menghapus riwayat miliknya sendiri.
+
+---
+
+## Status Implementasi & Kendala
+
+- **Fitur yang Sudah Selesai**:
+  - Tabel database `visit_histories` dengan foreign key ke `users` dan `media`, constraint unik `(user_id, media_id)`, serta migrasi berhasil dijalankan.
+  - Endpoint REST API riwayat kunjungan (`GET /api/history`, `POST /api/history`, `DELETE /api/history/{media}`, `DELETE /api/history`) dengan autentikasi JWT (`auth:api`), pengurutan dan deduplikasi di backend, serta penentuan timestamp otomatis oleh backend.
+  - Halaman frontend `media-detail.html` (pencatatan kunjungan otomatis saat detail media dimuat) dan `history.html` (daftar riwayat, waktu kunjungan terakhir, dan hapus riwayat), terintegrasi dengan navbar dan kartu media di `vibe-grid.html` serta `collection.html`.
+  - Pengujian end-to-end API (simulasi Postman terhadap server Laravel dan database MySQL) telah berjalan dan memverifikasi seluruh aturan bisnis serta pembatasan akses.
+- **Bagian yang Belum Selesai / Kendala**:
+  - **Pengujian Otomatis PHPUnit (`tests/Feature/VisitHistoryTest.php`)**: Berkas pengujian fitur sudah dibuat, namun belum dapat dijalankan di lingkungan PHP CLI lokal karena ekstensi `pdo_sqlite` belum aktif (konfigurasi default `phpunit.xml` menggunakan `sqlite :memory:`).
 
 ---
 
@@ -168,3 +185,7 @@ Base URL: `http://127.0.0.1:8000/api`
 | `GET` | `/api/creator/media/{id}` | Ya (Bearer) | `creator` (pemilik) | Mengambil detail konten milik creator |
 | `PATCH` | `/api/creator/media/{id}` | Ya (Bearer) | `creator` (pemilik) | Memperbarui konten (mendukung `POST` + `_method=PATCH` untuk upload file) |
 | `DELETE` | `/api/creator/media/{id}` | Ya (Bearer) | `creator` (pemilik) | Menghapus konten milik creator beserta file thumbnail-nya |
+| `GET` | `/api/history` | Ya (Bearer) | `user`, `creator` | Mengambil riwayat kunjungan media milik pengguna aktif (terbaru ke terlama, tanpa duplikasi) |
+| `POST` | `/api/history` | Ya (Bearer) | `user`, `creator` | Mencatat atau memperbarui kunjungan media (`media_id`) dengan timestamp backend |
+| `DELETE` | `/api/history/{media}` | Ya (Bearer) | `user`, `creator` | Menghapus media tertentu dari riwayat kunjungan milik pengguna aktif |
+| `DELETE` | `/api/history` | Ya (Bearer) | `user`, `creator` | Menghapus seluruh riwayat kunjungan milik pengguna aktif |

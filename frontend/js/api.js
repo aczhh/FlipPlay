@@ -139,6 +139,7 @@ function renderNavigation() {
 
   const creatorMenuEl = document.querySelector('#creator-studio-menu');
   const collectionMenuEl = document.querySelector('#collection-menu');
+  const historyMenuEl = document.querySelector('#history-menu');
   const guestActionsEl = document.querySelector('#auth-guest-actions');
   const userActionsEl = document.querySelector('#auth-user-actions');
   const userBadgeEl = document.querySelector('#user-badge');
@@ -157,6 +158,14 @@ function renderNavigation() {
       collectionMenuEl.classList.remove('hidden');
     } else {
       collectionMenuEl.classList.add('hidden');
+    }
+  }
+
+  if (historyMenuEl) {
+    if (loggedIn) {
+      historyMenuEl.classList.remove('hidden');
+    } else {
+      historyMenuEl.classList.add('hidden');
     }
   }
 

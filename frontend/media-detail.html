@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Media - FlipPlay</title>
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-flip-dark text-white min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-10 bg-white/10 px-6 py-4 rounded-b-3xl backdrop-blur-sm">
+    <nav class="flex flex-wrap items-center justify-between gap-3 max-w-6xl mx-auto">
+      <a href="index.html" class="text-2xl font-bold text-flip-yellow">FlipPlay</a>
+
+      <ul class="flex flex-wrap items-center gap-1 bg-white/10 rounded-full p-1 text-sm">
+        <li>
+          <a href="index.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Beranda
+          </a>
+        </li>
+        <li>
+          <a href="vibe-grid.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Vibe Grid
+          </a>
+        </li>
+        <li id="collection-menu" class="hidden">
+          <a href="collection.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Koleksi Saya
+          </a>
+        </li>
+        <li id="history-menu" class="hidden">
+          <a href="history.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Riwayat
+          </a>
+        </li>
+        <li id="creator-studio-menu" class="hidden">
+          <a href="creator-studio.html" class="block px-4 py-2 rounded-full hover:bg-flip-yellow hover:text-flip-dark">
+            Creator Studio
+          </a>
+        </li>
+      </ul>
+
+      <div id="auth-guest-actions" class="flex items-center gap-2 text-sm">
+        <a href="login.html" class="px-4 py-2 rounded-full border border-white/30 hover:bg-white/10">
+          Masuk
+        </a>
+        <a href="register.html" class="px-4 py-2 rounded-full bg-flip-yellow text-flip-dark font-bold hover:bg-white">
+          Daftar
+        </a>
+      </div>
+
+      <div id="auth-user-actions" class="hidden flex items-center gap-2 text-sm">
+        <span id="user-badge" class="px-3 py-1.5 rounded-full bg-white/10 text-flip-yellow text-xs font-semibold"></span>
+        <button id="logout-button" type="button"
+                class="px-4 py-2 rounded-full border border-red-400/50 text-red-200 hover:bg-red-500/20">
+          Logout
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-10">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <a href="vibe-grid.html"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm transition-colors">
+        &larr; Kembali ke Vibe Grid
+      </a>
+      <a id="history-shortcut" href="history.html"
+         class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full border border-flip-yellow/40 text-flip-yellow hover:bg-flip-yellow hover:text-flip-dark text-sm transition-colors">
+        Lihat Riwayat Kunjungan
+      </a>
+    </div>
+
+    <div id="detail-feedback" class="hidden mb-6 rounded-2xl px-4 py-3 text-sm border text-center"></div>
+
+    <p id="detail-loading" class="hidden text-center text-lg animate-pulse py-16">Memuat detail media...</p>
+
+    <div id="detail-error-box" class="hidden text-center py-16 bg-white/5 border border-white/10 rounded-3xl p-8">
+      <p id="detail-error-message" class="text-red-300 mb-4"></p>
+      <div class="flex justify-center gap-3">
+        <button id="detail-retry-btn" type="button"
+                class="bg-flip-yellow text-flip-dark font-bold px-6 py-2 rounded-full hover:bg-white">
+          Coba Lagi
+        </button>
+        <a href="vibe-grid.html"
+           class="border border-white/30 px-6 py-2 rounded-full hover:bg-white/10">
+          Ke Vibe Grid
+        </a>
+      </div>
+    </div>
+
+    <section id="detail-content" class="hidden bg-white/5 border border-white/10 rounded-3xl overflow-hidden p-6 md:p-8">
+      <div class="flex flex-col md:flex-row gap-8 items-start">
+        <div id="detail-thumbnail" class="w-full md:w-64 shrink-0 rounded-2xl overflow-hidden border border-white/10"></div>
+
+        <div class="flex-1 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="detail-type"
+                  class="bg-flip-yellow text-flip-dark text-xs font-bold px-3 py-1 rounded-full"></span>
+            <span id="detail-year"
+                  class="bg-white/10 text-gray-200 text-xs font-semibold px-3 py-1 rounded-full"></span>
+          </div>
+
+          <h1 id="detail-title" class="text-3xl md:text-4xl font-bold"></h1>
+
+          <div class="space-y-2 text-sm text-gray-300">
+            <p><span class="text-white/60">Genre:</span> <span id="detail-genre" class="text-white font-medium"></span></p>
+            <p id="detail-creator-row" class="hidden">
+              <span class="text-white/60">Creator:</span> <span id="detail-creator" class="text-white font-medium"></span>
+            </p>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-3">
+            <button id="detail-collection-btn" type="button"
+                    class="px-6 py-2.5 rounded-full text-sm font-semibold border transition-colors"></button>
+          </div>
+
+          <p id="visit-status" class="hidden text-xs text-emerald-300/90 mt-2"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black/40 text-center py-6 border-t border-white/10">
+    <p class="font-bold text-flip-yellow">FlipPlay</p>
+  </footer>
+
+  <script src="./js/config.js" defer></script>
+  <script src="./js/api.js" defer></script>
+  <script src="./js/media-detail.js" defer></script>
+</body>
+
+</html>

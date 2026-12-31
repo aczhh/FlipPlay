@@ -43,6 +43,11 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(Media::class, 'creator_id');
     }
 
+    public function visitHistories(): HasMany
+    {
+        return $this->hasMany(VisitHistory::class);
+    }
+
 
 
     public function hasRole(string ...$roles): bool

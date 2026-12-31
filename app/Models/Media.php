@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
@@ -28,6 +29,11 @@ class Media extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function visitHistories(): HasMany
+    {
+        return $this->hasMany(VisitHistory::class);
     }
 
     // [MODUL 5 - FILE UPLOAD] Ubah path thumbnail menjadi URL publik
